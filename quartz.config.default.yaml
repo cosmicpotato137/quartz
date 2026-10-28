@@ -236,6 +236,7 @@ plugins:
         - description
         - tags
         - aliases
+        - Date
       excludedProperties: [title,page_icon]
       hidePropertiesView: false
       delimiters: ---
