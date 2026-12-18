@@ -73,7 +73,7 @@ plugins:
     order: 50
     layout:
       position: right
-      priority: 30
+      priority: 60
   - source: "@quartz-community/crawl-links"
     enabled: true
     options:
@@ -165,7 +165,7 @@ plugins:
     enabled: true
     layout:
       position: right
-      priority: 50
+      priority: 70
   - source: "github:cosmicpotato137/article-title#main"
     enabled: true
     layout:
