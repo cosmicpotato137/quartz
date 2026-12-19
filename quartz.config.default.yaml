@@ -256,6 +256,10 @@ plugins:
     enabled: true
     options: {}
     order: 45
+  - source: "github:cosmicpotato137/quartz-dataview#main"
+    enabled: true
+    options: {}
+    order: 100
   - source: "@quartz-community/encrypted-pages"
     enabled: true
     options:
