@@ -212,7 +212,7 @@ plugins:
     layout:
       position: afterBody
       priority: 10
-  - source: "@quartz-community/footer"
+  - source: "github:cosmicpotato137/quartz-footer#my-footer"
     enabled: true
     options:
       links:
