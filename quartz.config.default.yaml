@@ -22,25 +22,25 @@ configuration:
       code: IBM Plex Mono
     colors:
       lightMode:
-        light: "#faf8f8"
-        lightgray: "#e5e5e5"
-        gray: "#b8b8b8"
-        darkgray: "#4e4e4e"
-        dark: "#2b2b2b"
-        secondary: "#284b63"
-        tertiary: "#84a59d"
-        highlight: rgba(143, 159, 169, 0.15)
-        textHighlight: "#fff23688"
+        light: "#E3E7CF" # pale sage - page background
+        lightgray: "#D3D9B6" # deeper sage - borders, code and search backgrounds
+        gray: "#5E715E" # dark Sage - muted text, graph links
+        darkgray: "#1F2B20" # forest black - body text
+        dark: "#3D2836" # Aubergine - headings
+        secondary: "#6A28B8" # violet - links, page title, current graph node
+        tertiary: "#4F6B1C" # dark New leaf - hover, visited graph nodes
+        highlight: rgba(106, 40, 184, 0.08) # violet wash - link and block highlights
+        textHighlight: "#D5BC6B99" # Straw - ==marked text==
       darkMode:
-        light: "#161618"
-        lightgray: "#393639"
-        gray: "#646464"
-        darkgray: "#d4d4d4"
-        dark: "#ebebec"
-        secondary: "#7b97aa"
-        tertiary: "#84a59d"
-        highlight: rgba(143, 159, 169, 0.15)
-        textHighlight: "#b3aa0288"
+        light: "#141F17" # deep forest - page background
+        lightgray: "#2A2135" # dark Aubergine - borders, code and search backgrounds
+        gray: "#8A9E86" # light Sage - muted text, graph links
+        darkgray: "#D6DDBF" # pale green cream - body text
+        dark: "#F1EBC9" # Cream - headings
+        secondary: "#F2D04B" # bright Straw yellow - links, page title, current graph node
+        tertiary: "#C4A3EC" # lilac - hover, visited graph nodes
+        highlight: rgba(242, 208, 75, 0.1) # yellow wash - link and block highlights
+        textHighlight: "#7B4FB066" # purple - ==marked text==
 plugins:
   - source: "@quartz-community/created-modified-date"
     enabled: true
@@ -136,23 +136,90 @@ plugins:
     layout:
       position: left
       priority: 50
-  - source: "github:cosmicpotato137/quartz-graph#obsidian-style-graphs"
+  - source: "github:cosmicpotato137/quartz-graph#ray-marched-graph"
     enabled: true
     layout:
       position: right
       priority: 50
     options:
       localGraph:
-        fontSize: 1
+        hover: false # disable hover effect
+        drag: false # drag nodes (focus lens) or the whole graph (scroll lens)
+        depth: 1 # link hops from the current page to show; -1 shows every page
+        scale: 1 # how spread out the graph is before the lens is applied
+        fontSize: 1 # label size
+        showTags: false # tags as hollow circles
+        showExternalLinks: true # http/https links as hollow diamonds
+        removeTags: [] # tags to leave out
+        focusOnHover: false # dim everything not linked to the hovered node
         display:
-          textFadeThreshold: -1
+          arrows: false # arrowheads showing link direction
+          textFadeThreshold: -1 # node scale (log2) at which labels fade in; lower shows more labels
+          nodeSize: 1 # node size multiplier, 0.1 to 5
+          linkThickness: 3 # link thickness multiplier, 0.1 to 5
+          organic: true # melt nodes and links into one membrane (WebGL2)
+          organicBlend: 1 # how far apart shapes melt together, 0.2 to 4
+          organicGlow: 0.25 # halo opacity around the membrane, 0 to 1
+          organicStyle: cells
+          lens: auto # focus (follows the mouse), scroll (drag under a fixed lens), auto (by device)
+          lensMagnification: 3 # how much bigger nodes are at the lens centre, 1 to 16
+          lensReach: 1000 # px outside the graph where the mouse starts drawing nodes in; 0 = off
+          lensPull: 0.4 # how strongly nodes move towards an approaching mouse, 0 to 0.9
+          lensLinkPull: 0.2 # how far a node under the lens draws its links in, 0 to 0.9
+          lensLinkPullRadius: 300 # px from a node at which it starts pulling its links in
+          lensInset: 24 # px between the canvas edge and the box nodes stay in
+          lensHideScale: 0.9 # nodes shrunk below this fraction of their size fade out; 0 = never
+          lensLabelRadius: 120 # px from the lens centre that labels show within; 0 = everywhere
+          lensSmoothing: 0.7 # how gently the lens follows the mouse, 0 (instant) to 0.95
+          hoverLinkSlack: 50 # px the mouse may stray from a hovered node's links and keep the hover; 0 = node only
+          hoverShift: 1 # how far highlighted nodes move against the mouse while hovering, 0 to 4; 0 = off
         forces:
-          linkDistance: 30
-          linkForce: .6
+          centreForce: 0.52 # pull towards the centre, 0 to 1
+          repelForce: 10 # push nodes apart, 0 to 20
+          linkForce: .5 # pull linked nodes together, 0 to 1
+          linkDistance: 30 # length links settle at, 30 to 500
+          hoverRestHold: 1000 # ms the rest of the graph keeps moving after a hover starts
+          hoverFocusHold: 500 # ms the hovered node's neighbours keep moving after a hover starts
+          hoverSettleFade: 1000 # ms the motion takes to ease to a stop; 0 = at once
       globalGraph:
-        fontSize: 1
+        drag: true # drag nodes (focus lens) or the whole graph (scroll lens)
+        depth: -1 # link hops from the current page to show; -1 shows every page
+        scale: 1 # how spread out the graph is before the lens is applied
+        fontSize: 1 # label size
+        showTags: true # tags as hollow circles
+        showExternalLinks: true # http/https links as hollow diamonds
+        removeTags: ["#"] # tags to leave out
+        focusOnHover: true # dim everything not linked to the hovered node
         display:
-          textFadeThreshold: -1
+          arrows: false # arrowheads showing link direction
+          textFadeThreshold: -1 # node scale (log2) at which labels fade in; lower shows more labels
+          nodeSize: 2 # node size multiplier, 0.1 to 5
+          linkThickness: 5 # link thickness multiplier, 0.1 to 5
+          organic: true # melt nodes and links into one membrane (WebGL2)
+          organicBlend: 1 # how far apart shapes melt together, 0.2 to 4
+          organicGlow: 0.25 # halo opacity around the membrane, 0 to 1
+          organicStyle: cells
+          lens: auto # focus (follows the mouse), scroll (drag under a fixed lens), auto (by device)
+          lensMagnification: 4 # how much bigger nodes are at the lens centre, 1 to 16
+          lensReach: 1000 # px outside the graph where the mouse starts drawing nodes in; 0 = off
+          lensPull: 0.9 # how strongly nodes move towards an approaching mouse, 0 to 0.9
+          lensLinkPull: 0.2 # how far a node under the lens draws its links in, 0 to 0.9
+          lensLinkPullRadius: 300 # px from a node at which it starts pulling its links in
+          lensInset: 24 # px between the canvas edge and the box nodes stay in
+          lensHideScale: 0.95 # nodes shrunk below this fraction of their size fade out; 0 = never
+          lensLabelRadius: 300 # px from the lens centre that labels show within; 0 = everywhere
+          lensSmoothing: 0.8 # how gently the lens follows the mouse, 0 (instant) to 0.95
+          hoverLinkSlack: 80 # px the mouse may stray from a hovered node's links and keep the hover; 0 = node only
+          hoverShift: 2 # how far highlighted nodes move against the mouse while hovering, 0 to 4; 0 = off
+          hoverFade: 1000
+        forces:
+          centreForce: .52 # pull towards the centre, 0 to 1
+          repelForce: 20 # push nodes apart, 0 to 20
+          linkForce: .4 # pull linked nodes together, 0 to 1
+          linkDistance: 500 # length links settle at, 30 to 500
+          hoverRestHold: 1000 # ms the rest of the graph keeps moving after a hover starts
+          hoverFocusHold: 500 # ms the hovered node's neighbours keep moving after a hover starts
+          hoverSettleFade: 1000 # ms the motion takes to ease to a stop; 0 = at once
   - source: "@quartz-community/search"
     enabled: true
     layout:
