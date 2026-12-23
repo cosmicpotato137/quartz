@@ -225,8 +225,9 @@ plugins:
     options:
       startPage: Hi # the note whose node appears first, drifting towards the mouse (slug, path, name or title)
       introPages: # the other intro notes, in any order: hovering one brings in the intro notes it [[links]] to
+        - Hi
         - Welcome to my portfolio
-        - Traverse the graph to see the relationships between my ideas
+        - All links on this site are traversable as nodes in a graph
       slug: intro # where the intro lives; "index" makes it the home page
       # frame: minimal # minimal (no sidebars or header), full-width or default
       # followSpeed: 90 # screen px/s the start node drifts towards the mouse; 0 holds it still
