@@ -1,0 +1,45 @@
+# Builds the portfolio site from this branch + the obsidian-portfolio vault and
+# deploys it to the "quartz-portfolio" Cloudflare Worker (see wrangler.jsonc).
+# The vault repo runs an identical workflow when notes change.
+name: Deploy garden
+
+on:
+  push:
+    branches: [my-config]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-garden
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: cosmicpotato137/quartz
+          ref: my-config
+
+      - name: Check out vault into content/
+        uses: actions/checkout@v4
+        with:
+          repository: cosmicpotato137/obsidian
+          token: ${{ secrets.VAULT_TOKEN }}
+          path: content
+          fetch-depth: 0 # full history so Quartz can read created/modified dates
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: npm
+
+      - run: npm ci
+      - run: npx quartz plugin install
+      - run: npx quartz build
+
+      - name: Deploy to Cloudflare
+        run: npx wrangler@4 deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
