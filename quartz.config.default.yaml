@@ -209,7 +209,7 @@ plugins:
           lensLabelRadius: 300 # px from the lens centre that labels show within; 0 = everywhere
           lensSmoothing: 0.8 # how gently the lens follows the mouse, 0 (instant) to 0.95
           hoverLinkSlack: 80 # px the mouse may stray from a hovered node's links and keep the hover; 0 = node only
-          hoverShift: 2 # how far highlighted nodes move against the mouse while hovering, 0 to 4; 0 = off
+          hoverShift: 1.5 # how far highlighted nodes move against the mouse while hovering, 0 to 4; 0 = off
           hoverFade: 1000
         forces:
           centreForce: .52 # pull towards the centre, 0 to 1
