@@ -28,6 +28,7 @@ jobs:
           token: ${{ secrets.VAULT_TOKEN }}
           path: content
           fetch-depth: 0 # full history so Quartz can read created/modified dates
+          submodules: recursive # vault scripts (Scripts/…) live in submodules
 
       - uses: actions/setup-node@v4
         with:
