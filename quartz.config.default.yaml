@@ -226,7 +226,7 @@ plugins:
       introPages: # the other intro notes, in any order: hovering one brings in the intro notes it [[links]] to
         - Welcome to my Digital Garden
         - Traverse the graph to see the relationships between my ideas
-      slug: intro # where the intro lives; "index" makes it the home page
+      slug: graph # where the intro lives; "index" makes it the home page
       # redirectFrom: index # a visitor's first visit to this page goes on to the intro; false: never
       # frame: minimal # minimal (no sidebars or header), full-width or default
       # followSpeed: 90 # screen px/s the start node drifts towards the mouse; 0 holds it still
