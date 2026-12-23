@@ -232,9 +232,13 @@ plugins:
       # followSpeed: 90 # screen px/s the start node drifts towards the mouse; 0 holds it still
       # introDelay: 300 # ms from hovering an intro note to the notes it links to appearing
       # revealFade: 800 # ms each node takes to fade in
-      # finaleDelay: 900 # ms from the last intro note being hovered to the rest appearing
-      # waveDelay: 450 # ms between each step out along the links
+      # finaleDelay: 900 # ms from the last intro note being hovered to the zoom starting to fade out
+      # lensFade: 1000 # ms the zoom takes to fade out before the rest appears
+      # revealInterval: 450 # ms between the first pages appearing; the pace then quickens
+      # revealDoubling: 500 # ms for that pace to double; 0 keeps it steady
       # disjointDelay: 600 # extra ms before pages not linked to the intro notes appear
+      # touchMagnification: 2 # lens magnification during the intro on touch screens; 0: the global graph's
+      # bottomPadding: 80 # px kept clear below the graph on screens with a mouse
       # graph: {} # graph options, as for the graph plugin's localGraph/globalGraph
   - source: "@quartz-community/search"
     enabled: true
