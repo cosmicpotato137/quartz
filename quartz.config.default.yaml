@@ -21,25 +21,25 @@ configuration:
       code: IBM Plex Mono
     colors:
       lightMode:
-        light: "#faf8f8"
-        lightgray: "#e5e5e5"
-        gray: "#b8b8b8"
-        darkgray: "#4e4e4e"
-        dark: "#2b2b2b"
-        secondary: "#284b63"
-        tertiary: "#84a59d"
-        highlight: rgba(143, 159, 169, 0.15)
-        textHighlight: "#fff23688"
+        light: "#E3E7CF" # pale sage - page background
+        lightgray: "#D3D9B6" # deeper sage - borders, code and search backgrounds
+        gray: "#5E715E" # dark Sage - muted text, graph links
+        darkgray: "#1F2B20" # forest black - body text
+        dark: "#3D2836" # Aubergine - headings
+        secondary: "#6A28B8" # violet - links, page title, current graph node
+        tertiary: "#4F6B1C" # dark New leaf - hover, visited graph nodes
+        highlight: rgba(106, 40, 184, 0.08) # violet wash - link and block highlights
+        textHighlight: "#D5BC6B99" # Straw - ==marked text==
       darkMode:
-        light: "#161618"
-        lightgray: "#393639"
-        gray: "#646464"
-        darkgray: "#d4d4d4"
-        dark: "#ebebec"
-        secondary: "#7b97aa"
-        tertiary: "#84a59d"
-        highlight: rgba(143, 159, 169, 0.15)
-        textHighlight: "#b3aa0288"
+        light: "#141F17" # deep forest - page background
+        lightgray: "#2A2135" # dark Aubergine - borders, code and search backgrounds
+        gray: "#8A9E86" # light Sage - muted text, graph links
+        darkgray: "#D6DDBF" # pale green cream - body text
+        dark: "#F1EBC9" # Cream - headings
+        secondary: "#F2D04B" # bright Straw yellow - links, page title, current graph node
+        tertiary: "#C4A3EC" # lilac - hover, visited graph nodes
+        highlight: rgba(242, 208, 75, 0.1) # yellow wash - link and block highlights
+        textHighlight: "#7B4FB066" # purple - ==marked text==
 plugins:
   - source: "@quartz-community/created-modified-date"
     enabled: true
