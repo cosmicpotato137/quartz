@@ -227,15 +227,15 @@ plugins:
       introPages: # the other intro notes, in any order: hovering one brings in the intro notes it [[links]] to
         - Welcome to my portfolio
         - All links on this site are traversable as nodes in a graph
-      slug: intro # where the intro lives; "index" makes it the home page
+      slug: graph # where the intro lives; "index" makes it the home page
       # redirectFrom: index # a visitor's first visit to this page goes on to the intro; false: never
       # frame: minimal # minimal (no sidebars or header), full-width or default
-      followSpeed: 90 # screen px/s the start node drifts towards the mouse; 0 holds it still
-      introDelay: 500 # ms from hovering an intro note to the notes it links to appearing
+      followSpeed: 30 # screen px/s the start node drifts towards the mouse; 0 holds it still
+      introDelay: 0 # ms from hovering an intro note to the notes it links to appearing
       # revealFade: 800 # ms each node takes to fade in
       # finaleDelay: 900 # ms from the last intro note being hovered to the zoom starting to fade out
       # lensFade: 1000 # ms the zoom takes to fade out before the rest appears
-      revealDuration: 10000 # ms the rest of the garden takes to appear, slowly at first and ever faster
+      revealDuration: 8000 # ms the rest of the garden takes to appear, slowly at first and ever faster
       # disjointDelay: 600 # pause before pages not linked to the intro notes appear, inside revealDuration
       # touchMagnification: 2 # lens magnification during the intro on touch screens; 0: the global graph's
       # topPadding: 40 # px kept clear above the graph on screens with a mouse
