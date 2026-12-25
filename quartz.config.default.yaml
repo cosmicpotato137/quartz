@@ -174,6 +174,7 @@ plugins:
           hoverLinkSlack: 50 # px the mouse may stray from a hovered node's links and keep the hover; 0 = node only
           hoverShift: 1 # how far highlighted nodes move against the mouse while hovering, 0 to 4; 0 = off
           hoverEdgeBias: 2 # how hard highlighted nodes are kept off the canvas edges, 0 to 8; 0 = off, 1 = plugin default
+          hoverDelay: 200 # ms the mouse has to stay on a node before it is highlighted (desktop only); 0 = at once
         forces:
           centreForce: 0.52 # pull towards the centre, 0 to 1
           repelForce: 10 # push nodes apart, 0 to 20
@@ -213,7 +214,8 @@ plugins:
           hoverLinkSlack: 80 # px the mouse may stray from a hovered node's links and keep the hover; 0 = node only
           hoverShift: 1.5 # how far highlighted nodes move against the mouse while hovering, 0 to 4; 0 = off
           hoverEdgeBias: 2 # how hard highlighted nodes are kept off the canvas edges, 0 to 8; 0 = off, 1 = plugin default
-          hoverFade: 1000
+          hoverFade: 1000 # ms the hover highlight takes to fade in or out; 0 = at once
+          hoverDelay: 200 # ms the mouse has to stay on a node before it is highlighted (desktop only); 0 = at once
         forces:
           centreForce: .52 # pull towards the centre, 0 to 1
           repelForce: 20 # push nodes apart, 0 to 20
