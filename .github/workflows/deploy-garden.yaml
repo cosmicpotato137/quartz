@@ -36,6 +36,14 @@ jobs:
           cache: npm
 
       - run: npm ci
+
+      # Plugins are cloned with plain `git clone https://github.com/...`; the
+      # private ones (quartz-organic-graph, quartz-graph-intro) need a token.
+      - name: Authenticate git for private plugin repos
+        run: git config --global url."https://x-access-token:${PLUGINS_TOKEN}@github.com/cosmicpotato137/".insteadOf "https://github.com/cosmicpotato137/"
+        env:
+          PLUGINS_TOKEN: ${{ secrets.VAULT_TOKEN }}
+
       - run: npx quartz plugin install
       - run: npx quartz build
 
