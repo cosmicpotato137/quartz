@@ -120,7 +120,7 @@ plugins:
   - source: "@quartz-community/favicon"
     enabled: true
   - source: "@quartz-community/og-image"
-    enabled: true
+    enabled: false
   - source: "@quartz-community/cname"
     enabled: true
   - source: "@quartz-community/canvas-page"
@@ -147,7 +147,7 @@ plugins:
         drag: false # drag nodes (focus lens) or the whole graph (scroll lens)
         depth: 1 # link hops from the current page to show; -1 shows every page
         scale: 1 # how spread out the graph is before the lens is applied
-        fontSize: 1 # label size
+        fontSize: 1.1 # label size
         showTags: false # tags as hollow circles
         showExternalLinks: true # http/https links as hollow diamonds
         removeTags: [] # tags to leave out
@@ -168,13 +168,15 @@ plugins:
           lensLinkPull: 0.2 # how far a node under the lens draws its links in, 0 to 0.9
           lensLinkPullRadius: 300 # px from a node at which it starts pulling its links in
           lensInset: 24 # px between the canvas edge and the box nodes stay in
+          nodeSpacing: 40 # least px of room per node; a bigger graph overflows the canvas instead of shrinking; 0 = always fit whole
+          lensEdgePan: 60 # px from the canvas edge where the mouse moves the view of an overflowing graph (focus lens); 0 = off
           lensHideScale: 0.9 # nodes shrunk below this fraction of their size fade out; 0 = never
           lensLabelRadius: 120 # px from the lens centre that labels show within; 0 = everywhere
           lensSmoothing: 0.7 # how gently the lens follows the mouse, 0 (instant) to 0.95
           hoverLinkSlack: 50 # px the mouse may stray from a hovered node's links and keep the hover; 0 = node only
           hoverShift: 1 # how far highlighted nodes move against the mouse while hovering, 0 to 4; 0 = off
           hoverEdgeBias: 2 # how hard highlighted nodes are kept off the canvas edges, 0 to 8; 0 = off, 1 = plugin default
-          hoverDelay: 200 # ms the mouse has to stay on a node before it is highlighted (desktop only); 0 = at once
+          hoverDelay: 200 # ms the mouse has to stay on a non-highlighted node before it is highlighted (desktop only); 0 = at once
         forces:
           centreForce: 0.52 # pull towards the centre, 0 to 1
           repelForce: 10 # push nodes apart, 0 to 20
@@ -208,14 +210,16 @@ plugins:
           lensLinkPull: 0.2 # how far a node under the lens draws its links in, 0 to 0.9
           lensLinkPullRadius: 300 # px from a node at which it starts pulling its links in
           lensInset: 24 # px between the canvas edge and the box nodes stay in
+          nodeSpacing: 60 # least px of room per node; a bigger graph overflows the canvas instead of shrinking; 0 = always fit whole
+          lensEdgePan: 60 # px from the canvas edge where the mouse moves the view of an overflowing graph (focus lens); 0 = off
           lensHideScale: 0.95 # nodes shrunk below this fraction of their size fade out; 0 = never
           lensLabelRadius: 300 # px from the lens centre that labels show within; 0 = everywhere
           lensSmoothing: 0.8 # how gently the lens follows the mouse, 0 (instant) to 0.95
           hoverLinkSlack: 80 # px the mouse may stray from a hovered node's links and keep the hover; 0 = node only
           hoverShift: 1.5 # how far highlighted nodes move against the mouse while hovering, 0 to 4; 0 = off
-          hoverEdgeBias: 2 # how hard highlighted nodes are kept off the canvas edges, 0 to 8; 0 = off, 1 = plugin default
+          hoverEdgeBias: 5 # how hard highlighted nodes are kept off the canvas edges, 0 to 8; 0 = off, 1 = plugin default
           hoverFade: 1000 # ms the hover highlight takes to fade in or out; 0 = at once
-          hoverDelay: 200 # ms the mouse has to stay on a node before it is highlighted (desktop only); 0 = at once
+          hoverDelay: 200 # ms the mouse has to stay on a non-highlighted node before it is highlighted (desktop only); 0 = at once
         forces:
           centreForce: .52 # pull towards the centre, 0 to 1
           repelForce: 20 # push nodes apart, 0 to 20
@@ -237,14 +241,19 @@ plugins:
       followSpeed: 30 # screen px/s the start node drifts towards the mouse; 0 holds it still
       introDelay: 0 # ms from hovering an intro note to the notes it links to appearing
       # revealFade: 800 # ms each node takes to fade in
+      startingRate: 1
       # finaleDelay: 900 # ms from the last intro note being hovered to the zoom starting to fade out
+      finaleLabels: 5
       # lensFade: 1000 # ms the zoom takes to fade out before the rest appears
-      revealDuration: 8000 # ms the rest of the garden takes to appear, slowly at first and ever faster
+      revealDuration: 12000 # ms the rest of the garden takes to appear, slowly at first and ever faster
+      finaleNodes: 100 # pages that appear one at a time; the rest come in at the end, each fading in once on screen; -1: all
       # disjointDelay: 600 # pause before pages not linked to the intro notes appear, inside revealDuration
       # touchMagnification: 2 # lens magnification during the intro on touch screens; 0: the global graph's
-      # topPadding: 40 # px kept clear above the graph on screens with a mouse
-      # bottomPadding: 40 # px kept clear below the graph on screens with a mouse
-      # graph: {} # graph options, as for the graph plugin's localGraph/globalGraph
+      topPadding: 0 # px kept clear above the graph on screens with a mouse
+      bottomPadding: 0 # px kept clear below the graph on screens with a mouse
+      graph:
+        lensInset: 50px
+        lensEdgePan: 200px
   - source: "@quartz-community/search"
     enabled: true
     layout:
