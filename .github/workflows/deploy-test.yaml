@@ -1,7 +1,7 @@
 # Builds the portfolio site from this branch + the obsidian-portfolio vault and
 # deploys it to the "quartz-portfolio" Cloudflare Worker (see wrangler.jsonc).
 # The vault repo runs an identical workflow when notes change.
-name: Deploy portfolio
+name: Deploy test
 
 on:
   push:
