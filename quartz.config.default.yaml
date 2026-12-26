@@ -136,7 +136,7 @@ plugins:
     layout:
       position: left
       priority: 50
-  - source: "github:cosmicpotato137/quartz-graph#ray-marched-graph"
+  - source: "github:cosmicpotato137/quartz-organic-graph#ray-marched-graph"
     enabled: true
     layout:
       position: right
