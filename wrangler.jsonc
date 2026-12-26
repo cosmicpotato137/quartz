@@ -1,7 +1,7 @@
 {
   // Static-assets-only Worker that serves the Quartz build output.
   // Build first (npx quartz plugin install && npx quartz build), then `npx wrangler deploy`.
-  "name": "quartz-portfolio",
+  "name": "quartz-test",
   "compatibility_date": "2026-12-22",
   "workers_dev": true,
   "assets": {

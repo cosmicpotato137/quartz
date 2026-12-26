@@ -5,11 +5,11 @@ name: Deploy portfolio
 
 on:
   push:
-    branches: [portfolio-config]
+    branches: [test-config]
   workflow_dispatch:
 
 concurrency:
-  group: deploy-portfolio
+  group: deploy-test
   cancel-in-progress: true
 
 jobs:
@@ -19,12 +19,12 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: cosmicpotato137/quartz
-          ref: portfolio-config
+          ref: test-config
 
       - name: Check out vault into content/
         uses: actions/checkout@v4
         with:
-          repository: cosmicpotato137/obsidian-portfolio
+          repository: cosmicpotato137/obsidian-test
           token: ${{ secrets.VAULT_TOKEN }}
           path: content
           fetch-depth: 0 # full history so Quartz can read created/modified dates
