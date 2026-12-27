@@ -238,6 +238,8 @@ plugins:
         - are represented 
         - as nodes on this graph
         - Why?
+      finalPages:
+        - Why?
       slug: graph # where the intro lives; "index" makes it the home page
       # redirectFrom: index # a visitor's first visit to this page goes on to the intro; false: never
       # frame: minimal # minimal (no sidebars or header), full-width or default
