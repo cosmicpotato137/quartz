@@ -222,10 +222,15 @@ plugins:
   - source: "github:cosmicpotato137/quartz-graph-intro"
     enabled: true
     options:
-      startPage: hi # the note whose node appears first, drifting towards the mouse (slug, path, name or title)
+      startPage: Hi # the note whose node appears first, drifting towards the mouse (slug, path, name or title)
       introPages: # the other intro notes, in any order: hovering one brings in the intro notes it [[links]] to
         - Welcome to my Digital Garden
-        - Traverse the graph to see the relationships between my ideas
+        - A non-linear blog
+        - where the relationships between ideas
+        - emerge organically
+        - Let's go exploring
+      finalPages:
+        - Let's go exploring
       slug: graph # where the intro lives; "index" makes it the home page
       # redirectFrom: index # a visitor's first visit to this page goes on to the intro; false: never
       # frame: minimal # minimal (no sidebars or header), full-width or default
