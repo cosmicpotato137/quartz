@@ -232,6 +232,7 @@ plugins:
       followSpeed: 30 # screen px/s the start node drifts towards the mouse; 0 holds it still
       introDelay: 0 # ms from hovering an intro note to the notes it links to appearing
       # revealFade: 800 # ms each node takes to fade in
+      finaleNodes: 20
       # finaleDelay: 900 # ms from the last intro note being hovered to the zoom starting to fade out
       # lensFade: 1000 # ms the zoom takes to fade out before the rest appears
       revealDuration: 8000 # ms the rest of the garden takes to appear, slowly at first and ever faster
