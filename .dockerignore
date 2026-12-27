@@ -1,0 +1,7 @@
+# Host-built files must not reach the image: node_modules may hold macOS
+# binaries, and .quartz/plugins holds symlinks to host paths that the plugin
+# install keeps instead of relinking to /usr/src/plugins.
+**/node_modules
+.quartz
+public
+**/.DS_Store

@@ -226,6 +226,8 @@ plugins:
           linkForce: .4 # pull linked nodes together, 0 to 1
           linkDistance: 500 # length links settle at, 30 to 500
           hoverRestHold: 1000 # ms the rest of the graph keeps moving after a hover starts
+          stopEnergy: 5
+          stopAfter: 5
           hoverFocusHold: 500 # ms the hovered node's neighbours keep moving after a hover starts
           hoverSettleFade: 1000 # ms the motion takes to ease to a stop; 0 = at once
   - source: "github:cosmicpotato137/quartz-graph-intro"
