@@ -249,7 +249,7 @@ plugins:
       finaleLabels: 5
       # lensFade: 1000 # ms the zoom takes to fade out before the rest appears
       revealDuration: 12000 # ms the rest of the garden takes to appear, slowly at first and ever faster
-      finaleNodes: 100 # pages that appear one at a time; the rest come in at the end, each fading in once on screen; -1: all
+      finaleNodes: 50 # pages that appear one at a time; the rest come in at the end, each fading in once on screen; -1: all
       # disjointDelay: 600 # pause before pages not linked to the intro notes appear, inside revealDuration
       # touchMagnification: 2 # lens magnification during the intro on touch screens; 0: the global graph's
       topPadding: 0 # px kept clear above the graph on screens with a mouse
