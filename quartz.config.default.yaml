@@ -148,7 +148,8 @@ plugins:
         depth: 1 # link hops from the current page to show; -1 shows every page
         scale: 1 # how spread out the graph is before the lens is applied
         fontSize: 1 # label size
-        showTags: false # tags as hollow circles
+        showTags: true # tags as hollow circles
+        tagToggle: true # button that hides or shows tags (shown until a visitor hides them; remembered site-wide)
         showExternalLinks: true # http/https links as hollow diamonds
         removeTags: [] # tags to leave out
         focusOnHover: false # dim everything not linked to the hovered node
@@ -397,7 +398,5 @@ layout:
     tag:
       exclude:
         - reader-mode
-      positions:
-        right: []
     canvas: {}
     bases: {}
