@@ -72,8 +72,8 @@ plugins:
     enabled: true
     order: 50
     layout:
-      position: right
-      priority: 60
+      position: left
+      priority: 40
   - source: "@quartz-community/crawl-links"
     enabled: true
     options:
@@ -124,15 +124,15 @@ plugins:
   - source: "@quartz-community/cname"
     enabled: true
   - source: "@quartz-community/canvas-page"
-    enabled: true
+    enabled: false
   - source: "@quartz-community/content-page"
     enabled: true
-  - source: "github:cosmicpotato137/quartz-folder-page#feat/custom-folder-page"
+  - source: "@quartz-community/folder-page"
     enabled: true
   - source: "@quartz-community/tag-page"
     enabled: true
-  - source: "github:cosmicpotato137/explorer#main"
-    enabled: true
+  - source: "@quartz-community/explorer"
+    enabled: false
     layout:
       position: left
       priority: 50
@@ -147,7 +147,7 @@ plugins:
         drag: false # drag nodes (focus lens) or the whole graph (scroll lens)
         depth: 1 # link hops from the current page to show; -1 shows every page
         scale: 1 # how spread out the graph is before the lens is applied
-        fontSize: 1.1 # label size
+        fontSize: 1 # label size
         showTags: false # tags as hollow circles
         showExternalLinks: true # http/https links as hollow diamonds
         removeTags: [] # tags to leave out
@@ -168,15 +168,11 @@ plugins:
           lensLinkPull: 0.2 # how far a node under the lens draws its links in, 0 to 0.9
           lensLinkPullRadius: 300 # px from a node at which it starts pulling its links in
           lensInset: 24 # px between the canvas edge and the box nodes stay in
-          nodeSpacing: 40 # least px of room per node; a bigger graph overflows the canvas instead of shrinking; 0 = always fit whole
-          lensEdgePan: 60 # px from the canvas edge where the mouse moves the view of an overflowing graph (focus lens); 0 = off
           lensHideScale: 0.9 # nodes shrunk below this fraction of their size fade out; 0 = never
           lensLabelRadius: 120 # px from the lens centre that labels show within; 0 = everywhere
           lensSmoothing: 0.7 # how gently the lens follows the mouse, 0 (instant) to 0.95
           hoverLinkSlack: 50 # px the mouse may stray from a hovered node's links and keep the hover; 0 = node only
           hoverShift: 1 # how far highlighted nodes move against the mouse while hovering, 0 to 4; 0 = off
-          hoverEdgeBias: 2 # how hard highlighted nodes are kept off the canvas edges, 0 to 8; 0 = off, 1 = plugin default
-          hoverDelay: 200 # ms the mouse has to stay on a non-highlighted node before it is highlighted (desktop only); 0 = at once
         forces:
           centreForce: 0.52 # pull towards the centre, 0 to 1
           repelForce: 10 # push nodes apart, 0 to 20
@@ -263,14 +259,14 @@ plugins:
     enabled: true
     layout:
       position: left
-      priority: 20
+      priority: 60
       group: toolbar
       groupOptions:
         grow: true
   - source: "@quartz-community/backlinks"
     enabled: true
     layout:
-      position: right
+      position: left
       priority: 70
   - source: "github:cosmicpotato137/article-title#main"
     enabled: true
@@ -296,16 +292,16 @@ plugins:
     enabled: true
     layout:
       position: left
-      priority: 30
+      priority: 60
       group: toolbar
   - source: "@quartz-community/reader-mode"
     enabled: true
     layout:
       position: left
-      priority: 35
+      priority: 65
       group: toolbar
   - source: "@quartz-community/breadcrumbs"
-    enabled: true
+    enabled: false
     layout:
       position: beforeBody
       priority: 5
