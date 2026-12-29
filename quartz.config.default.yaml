@@ -348,7 +348,7 @@ plugins:
         - description
         - tags
         - aliases
-      excludedProperties: [modified,title,page_icon]
+      excludedProperties: [modified,title,page_icon,publish]
       hidePropertiesView: false
       delimiters: ---
       language: yaml
