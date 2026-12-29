@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=./quartz/plugins/quartz-plugins.schema.json
 configuration:
-  pageTitle: Digital Garden
-  pageTitleSuffix: " | Digital Garden"
+  pageTitle: Macintyre Sunde
+  pageTitleSuffix: " | Macintyre Sunde"
   enableSPA: true
   enablePopovers: true
   analytics:
