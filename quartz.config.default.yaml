@@ -191,6 +191,9 @@ plugins:
         showExternalLinks: true # http/https links as hollow diamonds
         removeTags: ["#"] # tags to leave out
         focusOnHover: true # dim everything not linked to the hovered node
+        homeButton: true # button that highlights homePage and brings it into view, zoomed back
+        homePage: index # slug of the page the home button goes to; index = the site's home page
+        locateButton: true # button that highlights the current page and centres the view on it
         display:
           arrows: false # arrowheads showing link direction
           textFadeThreshold: -1 # node scale (log2) at which labels fade in; lower shows more labels
@@ -216,7 +219,7 @@ plugins:
           hoverShift: 1.5 # how far highlighted nodes move against the mouse while hovering, 0 to 4; 0 = off
           hoverEdgeBias: 5 # how hard highlighted nodes are kept off the canvas edges, 0 to 8; 0 = off, 1 = plugin default
           hoverFade: 1000 # ms the hover highlight takes to fade in or out; 0 = at once
-          hoverDelay: 200 # ms the mouse has to stay on a non-highlighted node before it is highlighted (desktop only); 0 = at once
+          hoverDelay: 200 # ms the mouse has to stay on a node before it is highlighted (desktop only); 0 = at once
         forces:
           centreForce: .52 # pull towards the centre, 0 to 1
           repelForce: 20 # push nodes apart, 0 to 20
