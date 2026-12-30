@@ -142,92 +142,72 @@ plugins:
       position: right
       priority: 50
     options:
+      # Each comment gives the option's range and the plugin's default ("local X, global Y" where they differ).
       localGraph:
-        hover: false # disable hover effect
-        drag: false # drag nodes (focus lens) or the whole graph (scroll lens)
-        depth: 1 # link hops from the current page to show; -1 shows every page
-        scale: 1 # how spread out the graph is before the lens is applied
-        fontSize: 1 # label size
-        showTags: true # tags as hollow circles
-        tagToggle: true # button that hides or shows tags (shown until a visitor hides them; remembered site-wide)
-        showExternalLinks: true # http/https links as hollow diamonds
-        removeTags: [] # tags to leave out
-        focusOnHover: false # dim everything not linked to the hovered node
+        drag: false # drag nodes with the mouse (follow lens); default: local false, global true
+        depth: 1 # link hops from the current page to show; -1 shows every page; default: local 1, global -1
+        scale: 1 # how spread out the graph is under the lens, 0.1 to 3; default: 1
+        fontSize: 1 # label size, as a multiple of 15px, 0.2 to 2; default: 1
+        showTags: true # tags as hollow circles; default: true
+        tagToggle: true # button that hides or shows tags (shown until a visitor hides them; remembered site-wide); default: true
+        showExternalLinks: true # http/https links as hollow diamonds; default: true
+        focusNodes: false # true: a click highlights a node and dims the rest, a second click opens it; false: a click opens it; default: local false, global true
         display:
-          arrows: false # arrowheads showing link direction
-          textFadeThreshold: -1 # node scale (log2) at which labels fade in; lower shows more labels
-          nodeSize: 1 # node size multiplier, 0.1 to 5
-          linkThickness: 3 # link thickness multiplier, 0.1 to 5
-          organic: true # melt nodes and links into one membrane (WebGL2)
-          organicBlend: 1 # how far apart shapes melt together, 0.2 to 4
-          organicGlow: 0.25 # halo opacity around the membrane, 0 to 1
-          organicStyle: cells
-          lens: auto # focus (follows the mouse), scroll (drag under a fixed lens), auto (by device)
-          lensMagnification: 3 # how much bigger nodes are at the lens centre, 1 to 16
-          lensReach: 1000 # px outside the graph where the mouse starts drawing nodes in; 0 = off
-          lensPull: 0.4 # how strongly nodes move towards an approaching mouse, 0 to 0.9
-          lensLinkPull: 0.2 # how far a node under the lens draws its links in, 0 to 0.9
-          lensLinkPullRadius: 300 # px from a node at which it starts pulling its links in
-          lensInset: 24 # px between the canvas edge and the box nodes stay in
-          lensHideScale: 0.9 # nodes shrunk below this fraction of their size fade out; 0 = never
-          lensLabelRadius: 120 # px from the lens centre that labels show within; 0 = everywhere
-          lensSmoothing: 0.7 # how gently the lens follows the mouse, 0 (instant) to 0.95
-          hoverLinkSlack: 50 # px the mouse may stray from a hovered node's links and keep the hover; 0 = node only
-          hoverShift: 1 # how far highlighted nodes move against the mouse while hovering, 0 to 4; 0 = off
+          arrows: false # arrowheads showing link direction; default: false
+          textFadeThreshold: 1 # how much a node must be enlarged (log2) before its label shows; lower shows more labels; -3 to 3; default: 1
+          nodeSize: 1 # node size multiplier, 0.1 to 5; default: 1
+          linkThickness: 3 # link thickness multiplier, 0.1 to 10; default: local 3, global 5
+          graphStyle: cells # cells (membrane divided into cells), goo (smooth membrane) or none (plain lines); default: cells
+          organicBlend: 1 # how far apart shapes melt together, 0.2 to 4; default: 1
+          organicGlow: 0.25 # halo opacity around the membrane, 0 to 1; default: 0.25
+          lensMode: auto # follow (follows the mouse), fixed (drag under a centred lens), auto (by device); default: auto
+          lensMagnification: 3 # how much bigger nodes are at the lens centre, 1 to 16; default: local 3, global 4
+          lensReach: 500 # px outside the graph where the mouse starts drawing nodes in, 0 to 1000; 0 = off; default: 500
+          lensPull: 0.4 # how strongly nodes move towards an approaching mouse, 0 to 0.9; default: local 0.4, global 0.85
+          lensInset: 25 # px between the canvas edge and the box nodes stay in, 0 to 100; default: 25
+          lensHideScale: 0.9 # nodes shrunk below this fraction of their size fade out, 0 to 1; 0 = never; default: local 0.9, global 0.95
+          lensSmoothing: 70 # how gently the lens follows the mouse, in percent, 0 (instant) to 95; default: local 70, global 65
         forces:
-          centreForce: 0.52 # pull towards the centre, 0 to 1
-          repelForce: 10 # push nodes apart, 0 to 20
-          linkForce: .5 # pull linked nodes together, 0 to 1
-          linkDistance: 30 # length links settle at, 30 to 500
-          hoverRestHold: 1000 # ms the rest of the graph keeps moving after a hover starts
-          hoverFocusHold: 500 # ms the hovered node's neighbours keep moving after a hover starts
-          hoverSettleFade: 1000 # ms the motion takes to ease to a stop; 0 = at once
+          centreForce: 0.52 # pull towards the centre, 0 to 1; default: 0.52
+          repelForce: 10 # push nodes apart, 0 to 20; default: local 10, global 12
+          linkForce: 0.5 # pull linked nodes together, 0 to 1; default: local 0.5, global 0.65
+          linkDistance: 30 # length links settle at, 30 to 500; default: local 30, global 250
+          simulationStopTime: 1000 # ms the motion takes to ease to a stop, 0 to 10000; 0 = at once; default: 1000
       globalGraph:
-        drag: true # drag nodes (focus lens) or the whole graph (scroll lens)
-        depth: -1 # link hops from the current page to show; -1 shows every page
-        scale: 1 # how spread out the graph is before the lens is applied
-        fontSize: 1 # label size
-        showTags: true # tags as hollow circles
-        showExternalLinks: true # http/https links as hollow diamonds
-        removeTags: ["#"] # tags to leave out
-        focusOnHover: true # dim everything not linked to the hovered node
-        homeButton: true # button that highlights homePage and brings it into view, zoomed back
-        homePage: index # slug of the page the home button goes to; index = the site's home page
-        locateButton: true # button that highlights the current page and centres the view on it
+        drag: true # drag nodes with the mouse (follow lens); default: local false, global true
+        depth: -1 # link hops from the current page to show; -1 shows every page; default: local 1, global -1
+        scale: 1 # how spread out the graph is under the lens, 0.1 to 3; default: 1
+        fontSize: 1 # label size, as a multiple of 15px, 0.2 to 2; default: 1
+        showTags: true # tags as hollow circles; default: true
+        showExternalLinks: true # http/https links as hollow diamonds; default: true
+        focusNodes: true # true: a click highlights a node and dims the rest, a second click opens it; false: a click opens it; default: local false, global true
+        homeButton: true # button that highlights homePage and brings it into view, zoomed back; default: local false, global true
+        homePage: index # slug of the page the home button goes to; index = the site's home page; default: index
+        locateButton: true # button that highlights the current page and centres the view on it; default: local false, global true
         display:
-          arrows: false # arrowheads showing link direction
-          textFadeThreshold: -1 # node scale (log2) at which labels fade in; lower shows more labels
-          nodeSize: 2 # node size multiplier, 0.1 to 5
-          linkThickness: 5 # link thickness multiplier, 0.1 to 5
-          organic: true # melt nodes and links into one membrane (WebGL2)
-          organicBlend: 1 # how far apart shapes melt together, 0.2 to 4
-          organicGlow: 0.25 # halo opacity around the membrane, 0 to 1
-          organicStyle: cells
-          lens: auto # focus (follows the mouse), scroll (drag under a fixed lens), auto (by device)
-          lensMagnification: 4 # how much bigger nodes are at the lens centre, 1 to 16
-          lensReach: 1000 # px outside the graph where the mouse starts drawing nodes in; 0 = off
-          lensPull: 0.9 # how strongly nodes move towards an approaching mouse, 0 to 0.9
-          lensLinkPull: 0.2 # how far a node under the lens draws its links in, 0 to 0.9
-          lensLinkPullRadius: 300 # px from a node at which it starts pulling its links in
-          lensInset: 24 # px between the canvas edge and the box nodes stay in
-          nodeSpacing: 60 # least px of room per node; a bigger graph overflows the canvas instead of shrinking; 0 = always fit whole
-          lensEdgePan: 60 # px from the canvas edge where the mouse moves the view of an overflowing graph (focus lens); 0 = off
-          lensHideScale: 0.95 # nodes shrunk below this fraction of their size fade out; 0 = never
-          lensLabelRadius: 300 # px from the lens centre that labels show within; 0 = everywhere
-          lensSmoothing: 0.8 # how gently the lens follows the mouse, 0 (instant) to 0.95
-          hoverLinkSlack: 80 # px the mouse may stray from a hovered node's links and keep the hover; 0 = node only
-          hoverShift: 1.5 # how far highlighted nodes move against the mouse while hovering, 0 to 4; 0 = off
-          hoverEdgeBias: 5 # how hard highlighted nodes are kept off the canvas edges, 0 to 8; 0 = off, 1 = plugin default
-          hoverFade: 1000 # ms the hover highlight takes to fade in or out; 0 = at once
-          hoverDelay: 200 # ms the mouse has to stay on a node before it is highlighted (desktop only); 0 = at once
+          arrows: false # arrowheads showing link direction; default: false
+          textFadeThreshold: 1 # how much a node must be enlarged (log2) before its label shows; lower shows more labels; -3 to 3; default: 1
+          nodeSize: 1 # node size multiplier, 0.1 to 5; default: 1
+          linkThickness: 5 # link thickness multiplier, 0.1 to 10; default: local 3, global 5
+          graphStyle: cells # cells (membrane divided into cells), goo (smooth membrane) or none (plain lines); default: cells
+          organicBlend: 1 # how far apart shapes melt together, 0.2 to 4; default: 1
+          organicGlow: 0.25 # halo opacity around the membrane, 0 to 1; default: 0.25
+          lensMode: auto # follow (follows the mouse), fixed (drag under a centred lens), auto (by device); default: auto
+          lensMagnification: 4 # how much bigger nodes are at the lens centre, 1 to 16; default: local 3, global 4
+          lensReach: 500 # px outside the graph where the mouse starts drawing nodes in, 0 to 1000; 0 = off; default: 500
+          lensPull: 0.85 # how strongly nodes move towards an approaching mouse, 0 to 0.9; default: local 0.4, global 0.85
+          lensInset: 25 # px between the canvas edge and the box nodes stay in, 0 to 100; default: 25
+          nodeSpacing: 60 # least px of room per node, 0 to 200; a bigger graph overflows the canvas instead of shrinking; 0 = always fit whole; default: local 40, global 60
+          lensEdgePan: 60 # px from the canvas edge where the mouse moves the view of an overflowing graph (follow lens), 0 to 200; 0 = off; default: 60
+          lensHideScale: 0.95 # nodes shrunk below this fraction of their size fade out, 0 to 1; 0 = never; default: local 0.9, global 0.95
+          lensSmoothing: 65 # how gently the lens follows the mouse, in percent, 0 (instant) to 95; default: local 70, global 65
+          hoverFade: 1000 # ms the highlight takes to fade in or out, 0 to 2000; 0 = at once; default: local 250, global 1000
         forces:
-          centreForce: .52 # pull towards the centre, 0 to 1
-          repelForce: 20 # push nodes apart, 0 to 20
-          linkForce: .4 # pull linked nodes together, 0 to 1
-          linkDistance: 150 # length links settle at, 30 to 500
-          hoverRestHold: 1000 # ms the rest of the graph keeps moving after a hover starts
-          hoverFocusHold: 500 # ms the hovered node's neighbours keep moving after a hover starts
-          hoverSettleFade: 1000 # ms the motion takes to ease to a stop; 0 = at once
+          centreForce: 0.52 # pull towards the centre, 0 to 1; default: 0.52
+          repelForce: 12 # push nodes apart, 0 to 20; default: local 10, global 12
+          linkForce: 0.65 # pull linked nodes together, 0 to 1; default: local 0.5, global 0.65
+          linkDistance: 250 # length links settle at, 30 to 500; default: local 30, global 250
+          simulationStopTime: 1000 # ms the motion takes to ease to a stop, 0 to 10000; 0 = at once; default: 1000
   - source: "github:cosmicpotato137/quartz-graph-intro"
     enabled: true
     options:
