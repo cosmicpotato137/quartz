@@ -154,7 +154,7 @@ plugins:
         focusNodes: false # true: a click highlights a node and dims the rest, a second click opens it; false: a click opens it; default: local false, global true
         display:
           arrows: false # arrowheads showing link direction; default: false
-          textFadeThreshold: 1 # how much a node must be enlarged (log2) before its label shows; lower shows more labels; -3 to 3; default: 1
+          textFadeThreshold: -1 # how much a node must be enlarged (log2) before its label shows; lower shows more labels; -3 to 3; default: 1
           nodeSize: 1 # node size multiplier, 0.1 to 5; default: 1
           linkThickness: 3 # link thickness multiplier, 0.1 to 10; default: local 3, global 5
           graphStyle: cells # cells (membrane divided into cells), goo (smooth membrane) or none (plain lines); default: cells
