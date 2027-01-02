@@ -200,7 +200,7 @@ plugins:
           nodeSpacing: 60 # least px of room per node, 0 to 200; a bigger graph overflows the canvas instead of shrinking; 0 = always fit whole; default: local 40, global 60
           lensEdgePan: 60 # px from the canvas edge where the mouse moves the view of an overflowing graph (follow lens), 0 to 200; 0 = off; default: 60
           lensHideScale: 0.95 # nodes shrunk below this fraction of their size fade out, 0 to 1; 0 = never; default: local 0.9, global 0.95
-          lensSmoothing: 65 # how gently the lens follows the mouse, in percent, 0 (instant) to 95; default: local 70, global 65
+          lensSmoothing: 90 # how gently the lens follows the mouse, in percent, 0 (instant) to 95; default: local 70, global 65
           hoverFade: 1000 # ms the highlight takes to fade in or out, 0 to 2000; 0 = at once; default: local 250, global 1000
         forces:
           centreForce: 0.52 # pull towards the centre, 0 to 1; default: 0.52
