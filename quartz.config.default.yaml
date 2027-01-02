@@ -233,6 +233,8 @@ plugins:
       revealDuration: 8000 # ms the rest of the garden takes to appear, slowly at first and ever faster
       # disjointDelay: 600 # pause before pages not linked to the intro notes appear, inside revealDuration
       # touchMagnification: 2 # lens magnification during the intro on touch screens; 0: the global graph's
+      openHint: 3 # pages a visitor selects without opening any before a tooltip beside the mouse says a second click opens the selected one (mouse only); 0: never
+      openHintText: Click again to view the page # what that tooltip says
       topPadding: 0 # px kept clear above the graph on screens with a mouse
       bottomPadding: 0 # px kept clear below the graph on screens with a mouse
       graph:
